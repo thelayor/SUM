@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SUM - Registrarse</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: #f8f9fa;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .main {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 80px;
+    }
+
+    .container {
+      max-width: 350px;
+      width: 100%;
+    }
+
+    .register-box {
+      background-color: white;
+      border: 1px solid #dbdbdb;
+      padding: 40px;
+      text-align: center;
+      margin-bottom: 10px;
+      width: 100%;
+      border-radius: 10px;
+    }
+
+    .logo {
+      margin-bottom: 30px;
+    }
+
+    .logo h1 {
+      font-size: 42px;
+      font-weight: 400;
+      background: #28AB4Eff;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .input-group {
+      margin-bottom: 15px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #dbdbdb;
+      border-radius: 3px;
+      background-color: #fafafa;
+      font-size: 14px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #a8a8a8;
+    }
+
+    .btn-register {
+      width: 100%;
+      padding: 8px;
+      background-color: #28AB4Eff;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .btn-register:hover {
+      background-color: #249a46;
+    }
+
+    .login-box {
+      background-color: white;
+      border: 1px solid #dbdbdb;
+      padding: 20px;
+      text-align: center;
+      width: 100%;
+      font-size: 14px;
+      border-radius: 10px;
+    }
+
+    .login-box a {
+      color: #28AB4Eff; 
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .photo-burst {
+      position: relative;
+      width: 500px;
+      height: 500px;
+      overflow: hidden;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+
+    .photo-burst img {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      animation: burst 12s infinite;
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+    }
+
+    .photo-burst img:nth-child(1) { animation-delay: 0s; }
+    .photo-burst img:nth-child(2) { animation-delay: 4s; }
+    .photo-burst img:nth-child(3) { animation-delay: 8s; }
+
+    @keyframes burst {
+      0% { opacity: 0; }
+      10% { opacity: 1; }
+      33% { opacity: 1; }
+      43% { opacity: 0; }
+      100% { opacity: 0; }
+    }
+
+    @media (max-width: 900px) {
+      .main {
+        flex-direction: column;
+        gap: 30px;
+      }
+      .photo-burst {
+        width: 100%;
+        height: 300px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="main">
+    <div class="photo-burst">
+      <img src="https://static-uat.cambiocolombia.com/s3fs-public/2022-12/metro_de_medellin_12122022.jpg">
+      <img src="https://cdn.pixabay.com/photo/2017/09/06/19/35/colombia-2722716_1280.jpg">
+      <img src="https://www.semana.com/resizer/v2/DQDJX536OBDTZNJ3U2CGZMM4CA.jpg?auth=89b2350a2a79a2afa08a9f0eeb3a3fe0a36a9ff618552b07056e16746c01d2be&smart=true&quality=75&width=1280&fitfill=false">
+    </div>
+
+    <div class="container">
+      <div class="register-box">
+        <div class="logo">
+          <h1>SUM</h1>
+        </div>
+
+        <form id="registerForm">
+          <div class="input-group">
+            <input type="text" id="fullname" placeholder="Nombre completo" required>
+          </div>
+          <div class="input-group">
+            <input type="email" id="email" placeholder="Correo electrónico" required>
+          </div>
+          <div class="input-group">
+            <input type="text" id="phone" placeholder="Teléfono" required>
+          </div>
+          <div class="input-group">
+            <input type="password" id="password" placeholder="Contraseña" required>
+          </div>
+          <div class="input-group">
+            <input type="password" id="confirmPassword" placeholder="Confirmar contraseña" required>
+          </div>
+          
+          <button type="submit" class="btn-register">Registrarse</button>
+        </form>
+      </div>
+
+      <div class="login-box">
+        ¿Ya tienes una cuenta? <a href="wow.html">Inicia sesión</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Validación simple del formulario
+    document.getElementById("registerForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const pass = document.getElementById("password").value;
+      const confirm = document.getElementById("confirmPassword").value;
+
+      if (pass !== confirm) {
+        alert("Las contraseñas no coinciden. Intenta nuevamente.");
+        return;
+      }
+
+      alert("Registro exitoso ✅");
+      window.location.href = "index.html"; // redirige al login
+    });
+  </script>
+</body>
+</html>
